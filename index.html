@@ -21,8 +21,7 @@
 <meta property="og:url" content="https://wgcomptabilite.ca/">
 <meta property="og:title" content="W&amp;G Comptabilité — Plus qu'un comptable, un partenaire d'affaires">
 <meta property="og:description" content="Cabinet CPA en Montérégie. Impôts, tenue de livres, TPS/TVQ, paie et plus. Soumission gratuite et sans engagement.">
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "AccountingService",
   "name": "W&G Comptabilité",
@@ -211,18 +210,24 @@
     "Démarrage d'entreprise",
     "Mission de compilation",
     "Audit"
-  ]
-}
-</script>
+  ],
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://wgcomptabilite.ca/logo.png",
+    "width": 600,
+    "height": 600
+  },
+  "image": "https://wgcomptabilite.ca/og.png"
+}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap"></noscript>
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#173321">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
@@ -1863,12 +1868,32 @@ a.contact-val{display:inline-flex;align-items:center;min-height:44px}
   .hero-main .hero-subtitle.hero-mission { margin-bottom: 0; }
   @media (max-width: 900px) { .quote { padding: calc(4.5rem + var(--ov)) 1.5rem 5rem; } }
   @media (max-width: 600px) { .quote { padding: calc(4rem + var(--ov)) 1rem 4rem; } .quote-head { margin-bottom: 1.75rem; } }
+
+  /* ===== Round 20: new logo ===== */
+  .logo { display: flex; align-items: center; line-height: 0; }
+  .logo img { height: 34px; width: auto; display: block; }
+  .footer-logo { line-height: 0; }
+  .footer-logo img { height: 38px; width: auto; display: block; }
+  @media (max-width: 600px) { .logo img { height: 28px; } .footer-logo img { height: 34px; } }
+  @media (max-width: 430px) { .logo img { height: 23px; } }
+  .logo { min-height: 44px; }
+  /* hamburger menu earlier so the logo, button and FR/EN toggle always fit (tablets) */
+  @media (max-width: 1000px) {
+    nav ul { display: none; }
+    .menu-btn { display: flex; }
+    nav.open ul {
+      display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--cream); border-bottom: 1px solid rgba(184,154,90,0.25); padding: 0.5rem 1.75rem 1rem;
+    }
+    nav.open ul a { display: block; padding: 0.85rem 0; border-bottom: 1px solid rgba(23, 51, 33,0.06); font-size: 0.8rem; }
+    .nav-right { gap: 0; }
+  }
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="logo">W<span>&</span>G Comptabilité</div>
+  <a class="logo" href="#" aria-label="W&amp;G Comptabilité"><img src="logo-h.svg" alt="W&amp;G Comptabilité" width="234" height="34"></a>
   <a class="nav-cta" href="#soumission"><span data-lang data-fr="Démarrer ma soumission" data-en="Start my quote">Démarrer ma soumission</span><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10h12M11 6l5 4-5 4"/></svg></a>
   <div class="nav-right">
     <button type="button" class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -2198,7 +2223,7 @@ a.contact-val{display:inline-flex;align-items:center;min-height:44px}
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">W<span>&</span>G Comptabilité</div>
+  <div class="footer-logo"><img src="logo-h-light.svg" alt="W&amp;G Comptabilité" width="262" height="38"></div>
   <p class="footer-cpa"><a href="https://www.cpaquebec.ca/fr/grand-public/trouver-une-cpa/tableau-des-membres-en-regle-de-lordre/member-detail/?prenom=Vincent%20Watts,%20CPA%20auditeur" target="_blank" rel="noopener" data-lang data-fr="Vincent Watts, CPA auditeur · Membre de l&#39;Ordre des CPA du Québec" data-en="Vincent Watts, CPA auditor · Member of the Ordre des CPA du Québec" data-href-en="https://www.cpaquebec.ca/fr/grand-public/trouver-une-cpa/tableau-des-membres-en-regle-de-lordre/member-detail/?prenom=Vincent%20Watts,%20CPA%20auditeur" data-href-fr="https://www.cpaquebec.ca/fr/grand-public/trouver-une-cpa/tableau-des-membres-en-regle-de-lordre/member-detail/?prenom=Vincent%20Watts,%20CPA%20auditeur">Vincent Watts, CPA auditeur · Membre de l'Ordre des CPA du Québec</a></p>
   <p class="footer-copy">© 2026 W&amp;G Comptabilité · <a href="#" class="privacy-open" data-lang data-fr="Confidentialité" data-en="Privacy">Confidentialité</a></p>
 </footer>
