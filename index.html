@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>W&amp;G Comptabilité | Montérégie | CPA Auditeur</title>
 <meta name="description" content="Plus qu'un comptable : un partenaire d'affaires. Fiscalité, Tenue de Livres, Planifications &amp; Conseil pour particuliers et entreprise.">
-<meta name="keywords" content="comptable Beloeil, comptable Otterburn Park, comptable Mont-Saint-Hilaire, comptable Chambly, comptable Longueuil, comptable Brossard, comptable Montérégie, comptable Rive-Sud, tenue de livres, déclaration de revenus, impôt particulier, travailleur autonome, TPS/TVQ, paie, T4, RL-1, T2, T3, fiducie, REER, FERR, CRI, planification de retraite, budget personnel, démarrage d'entreprise, incorporation, mission de compilation, audit, états financiers, CFO à temps partiel, QuickBooks">
+<meta name="keywords" content="comptable Beloeil, comptable Otterburn Park, comptable Mont-Saint-Hilaire, comptable Chambly, comptable Longueuil, comptable Brossard, comptable Montérégie, comptable Rive-Sud, tenue de livres, déclaration de revenus, impôt particulier, travailleur autonome, TPS/TVQ, paie, T4, RL-1, T2, T3, fiducie, REER, FERR, CRI, planification de retraite, budget personnel, démarrage d'entreprise, incorporation, mission de compilation, audit, états financiers, CFO fractionnel, QuickBooks">
 <link rel="canonical" href="https://wgcomptabilite.ca/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="W&amp;G Comptabilité">
@@ -168,7 +168,7 @@
       "@type": "Offer",
       "itemOffered": {
         "@type": "Service",
-        "name": "CFO à temps partiel"
+        "name": "CFO fractionnel"
       }
     },
     {
@@ -1888,6 +1888,24 @@ a.contact-val{display:inline-flex;align-items:center;min-height:44px}
     nav.open ul a { display: block; padding: 0.85rem 0; border-bottom: 1px solid rgba(23, 51, 33,0.06); font-size: 0.8rem; }
     .nav-right { gap: 0; }
   }
+
+  /* Section kickers: no numbers, a fine gold rule + diamond ornament */
+  .section-header .section-label, .contact-info .section-label {
+    display: inline-flex; align-items: center; gap: .9rem;
+    font-weight: 500; letter-spacing: .32em;
+  }
+  .section-header .section-label::before, .contact-info .section-label::before {
+    content: ""; width: 2.6rem; height: 1px; flex: none;
+    background: linear-gradient(90deg, transparent, currentColor);
+  }
+  .section-header .section-label::after, .contact-info .section-label::after {
+    content: ""; width: .38rem; height: .38rem; flex: none;
+    background: currentColor; transform: rotate(45deg);
+  }
+  @media (max-width: 600px) {
+    .section-header .section-label::before, .contact-info .section-label::before { width: 1.6rem; }
+    .section-header .section-label, .contact-info .section-label { letter-spacing: .26em; }
+  }
 </style>
 </head>
 <body>
@@ -1928,7 +1946,7 @@ a.contact-val{display:inline-flex;align-items:center;min-height:44px}
 <!-- ABOUT -->
 <section class="about" id="apropos">
   <div class="section-header reveal">
-    <span class="section-label" data-lang data-fr="01 — À propos" data-en="01 — About">01 — À propos</span>
+    <span class="section-label" data-lang data-fr="À propos" data-en="About">À propos</span>
     <h2 class="section-title" data-lang data-fr="Deux professionnels de la Montérégie" data-en="Two professionals from Montérégie">Deux professionnels de la Montérégie</h2>
   </div>
   <p class="about-intro reveal" data-lang data-fr="Vincent et Anaël sont deux jeunes professionnels qui ont grandi en Montérégie. Leurs chemins se sont croisés dans l'immobilier, puis ils ont choisi de se lancer à leur compte en fondant W&amp;G Comptabilité." data-en="Vincent and Anaël are two young professionals who grew up in Montérégie. Their paths crossed in real estate, and they then chose to go out on their own by founding W&amp;G Comptabilité.">Vincent et Anaël sont deux jeunes professionnels qui ont grandi en Montérégie. Leurs chemins se sont croisés dans l'immobilier, puis ils ont choisi de se lancer à leur compte en fondant W&G Comptabilité.</p>
@@ -2054,7 +2072,7 @@ a.contact-val{display:inline-flex;align-items:center;min-height:44px}
 <!-- SERVICES -->
 <section class="services" id="services">
   <div class="section-header reveal">
-    <span class="section-label" data-lang data-fr="02 — Services" data-en="02 — Services">02 — Services</span>
+    <span class="section-label" data-lang data-fr="Services" data-en="Services">Services</span>
     <h2 class="section-title" data-lang data-fr="Ce que nous offrons" data-en="What we offer">Ce que nous offrons</h2>
   </div>
   <div class="svc-group reveal">
@@ -2118,14 +2136,14 @@ a.contact-val{display:inline-flex;align-items:center;min-height:44px}
         <ul class="svc-list">
         <li data-lang data-fr="Démarrage d&#x27;entreprise : création, compte bancaire, terminal" data-en="Business start-up: setup, bank account, terminal">Démarrage d'entreprise : création, compte bancaire, terminal</li>
         <li data-lang data-fr="Paie : T4 et RL-1" data-en="Payroll: T4 and RL-1 slips">Paie : T4 et RL-1</li>
-        <li data-lang data-fr="CFO à temps partiel" data-en="Fractional CFO">CFO à temps partiel</li>
+        <li data-lang data-fr="CFO fractionnel" data-en="Fractional CFO">CFO fractionnel</li>
       </ul>
       </a>
       <a class="service-card" href="#soumission" data-goto="entreprises:compilation">
         <h4 class="svc-name" data-lang data-fr="Audit &amp; états financiers" data-en="Audit &amp; financial statements">Audit & états financiers</h4>
         <ul class="svc-list">
         <li data-lang data-fr="Mission de compilation" data-en="Compilation engagement">Mission de compilation</li>
-        <li data-lang data-fr="Audit par un CPA auditeur" data-en="Audit by a CPA auditor">Audit par un CPA auditeur</li>
+        <li data-lang data-fr="EFS préparés par un auditeur" data-en="Financial statements prepared by an auditor">EFS préparés par un auditeur</li>
       </ul>
       </a>
     </div>
@@ -2142,7 +2160,7 @@ a.contact-val{display:inline-flex;align-items:center;min-height:44px}
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="contact-info reveal">
-    <span class="section-label" data-lang data-fr="03 — Contact" data-en="03 — Contact">03 — Contact</span>
+    <span class="section-label" data-lang data-fr="Contact" data-en="Contact">Contact</span>
     <h2 class="section-title" style="margin-top:0.5rem;" data-lang data-fr="Parlons de votre situation." data-en="Let's talk about your situation.">Parlons de votre situation.</h2>
     <div class="contact-detail">
       <div class="contact-row">
@@ -2335,7 +2353,7 @@ const TIERS = [
   { n: 1, fr: 'Essentiel', en: 'Essential', dfr: 'Conciliation bancaire mensuelle, saisie et catégorisation des transactions, pièces justificatives numériques, accès infonuagique.', den: 'Monthly bank reconciliation, transaction entry and categorization, digital receipts, cloud access.' },
   { n: 2, fr: 'Croissance', en: 'Growth', dfr: 'Tout Essentiel, plus : comptes clients et fournisseurs, analyse financière semestrielle.', den: 'Everything in Essential, plus: accounts receivable and payable, semi-annual financial analysis.' },
   { n: 3, fr: 'Stratégique', en: 'Strategic', dfr: 'Tout Croissance, plus : rencontre trimestrielle, optimisation fiscale et opérationnelle, suivi budgétaire et indicateurs clés.', den: 'Everything in Growth, plus: quarterly meeting, tax and operational optimization, budget tracking and key metrics.' },
-  { n: 4, fr: 'CFO à temps partiel', en: 'Fractional CFO', dfr: 'Tout Stratégique, plus : rencontres fréquentes, budgets et prévisions, tableau de bord, financement, décisions stratégiques.', den: 'Everything in Strategic, plus: frequent meetings, budgets and forecasts, dashboard, financing, strategic decisions.' }
+  { n: 4, fr: 'CFO fractionnel', en: 'Fractional CFO', dfr: 'Tout Stratégique, plus : rencontres fréquentes, budgets et prévisions, tableau de bord, financement, décisions stratégiques.', den: 'Everything in Strategic, plus: frequent meetings, budgets and forecasts, dashboard, financing, strategic decisions.' }
 ];
 const NOTE = {
   fr: 'Les informations sélectionnées sont à titre informatif, pour mieux vous servir. Les forfaits et prix finaux sont toujours confirmés par téléphone.',
@@ -2416,7 +2434,7 @@ const FN = {
           M('setup', 'Option', 'Option', [['Mise en place initiale de la paie (une seule fois)', 'Initial payroll setup (one-time)', 150]], false)],
         est: (s, L) => fm(50 + 10 * s.emp, L) + (L === 'fr' ? '/mois' : '/mo') + TAX[L] + (s.setup[0] ? ' + ' + fm(150, L) + (L === 'fr' ? ' (mise en place)' : ' (setup)') : ''),
         internal: s => ['', 'Calcul interne de la paie : 50 $ de base + 10 $ × ' + s.emp + ' employé(s) = ' + (50 + 10 * s.emp) + ' $/mois + taxes' + (s.setup[0] ? ' ; mise en place : 150 $' : '')] },
-      { fr: 'CFO à temps partiel', en: 'Fractional CFO', dfr: 'Budgets, prévisions, tableau de bord et soutien aux décisions', den: 'Budgets, forecasts, dashboard and decision support', pfr: 'Appeler', pen: 'Call us', go: 'entreprises:cfo',
+      { fr: 'CFO fractionnel', en: 'Fractional CFO', dfr: 'Budgets, prévisions, tableau de bord et soutien aux décisions', den: 'Budgets, forecasts, dashboard and decision support', pfr: 'Appeler', pen: 'Call us', go: 'entreprises:cfo',
         opts: [M('topics', 'Ce dont vous avez besoin', 'What you need', [['Budgets, prévisions et flux de trésorerie', 'Budgets, forecasts and cash flow'], ['Tableau de bord de performance', 'Performance dashboard'], ['Financement auprès des institutions financières', 'Financing with lenders'], ['Soutien aux décisions stratégiques', 'Strategic decision support'], ['Rencontres fréquentes', 'Frequent meetings']])] } ] },
     { fr: 'Audit & états financiers', en: 'Audit & financial statements', dfr: 'Des états financiers fiables pour prêteurs et partenaires', den: 'Reliable financial statements for lenders and partners', items: [
       { fr: 'Mission de compilation', en: 'Compilation engagement', dfr: 'États financiers compilés, prêts pour vos institutions financières', den: 'Compiled financial statements, ready for your lenders', pfr: 'sur soumission', pen: 'by quote', go: 'entreprises:compilation',
