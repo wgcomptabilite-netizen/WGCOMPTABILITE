@@ -1971,6 +1971,26 @@ a.contact-val{display:inline-flex;align-items:center;min-height:44px}
   .consent-check { display:flex; gap:.6rem; align-items:flex-start; font-size:.82rem; line-height:1.45; color:#2a2a2a; margin:.5rem 0 1rem; cursor:pointer; }
   .consent-check input { flex:none; width:1.05rem; height:1.05rem; margin:.15rem 0 0; accent-color:#2b6a45; }
   .consent-check a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+
+  /* Text size: raise the small sizes */
+  :root { --fs-xs: .9rem; --fs-sm: 1rem; --fs-base: 1.075rem; }
+  .consent-check { font-size: .95rem; }
+  .privacy p, .privacy-date { font-size: 1rem; }
+
+  /* A propos: header and intro centered */
+  .about .section-header { justify-content: center; align-items: baseline; flex-wrap: wrap; text-align: center; }
+  .about .about-intro { margin: -1rem auto 3rem; text-align: center; max-width: 680px; }
+  @media (max-width: 1000px) { .about .section-header { flex-direction: column; align-items: center; } .about .about-intro { margin: 0 auto 2.5rem; } }
+
+  /* Quote popup shown on arrival */
+  .quote-modal { border: 0; padding: 0; background: transparent; width: min(920px, calc(100vw - 1.25rem)); max-width: none; max-height: none; margin: auto; overflow: visible; color: var(--cream); }
+  .quote-modal::backdrop { background: rgba(8,22,14,.74); backdrop-filter: blur(3px); }
+  .qm-body { background: radial-gradient(70% 45% at 50% 0%, rgba(230,200,130,.14) 0%, transparent 72%), linear-gradient(180deg, #2e5c41 0%, #1f4531 55%, #173321 100%); border: 1px solid rgba(230,200,130,.6); border-radius: 22px; padding: 2.6rem 1.75rem 2rem; max-height: calc(100vh - 1.5rem); max-height: calc(100dvh - 1.5rem); overflow-y: auto; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  .qm-body .reveal { opacity: 1 !important; transform: none !important; }
+  .qm-body .quote-head { margin-bottom: 1.5rem; }
+  .qm-close { position: absolute; top: .55rem; right: .55rem; z-index: 3; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid rgba(230,200,130,.7); background: #173321; color: #f4d26e; font-size: 1.6rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .qm-close:hover { background: #cf9f35; color: #173321; }
+  @media (max-width: 600px) { .qm-body { padding: 2.6rem 1rem 1.5rem; border-radius: 18px; } }
 </style>
 </head>
 <body>
@@ -2000,7 +2020,6 @@ a.contact-val{display:inline-flex;align-items:center;min-height:44px}
     <a href="tel:+14388388658"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.07 5.18 2 2 0 0 1 5.07 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L9.91 10a16 16 0 0 0 6.07 6.07l.42-.42a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Anaël</span> <b>(438) 838-8658</b></a>
   </div>
   <div class="hero-main">
-    <p class="eyebrow" data-lang data-fr="Cabinet CPA · Montérégie" data-en="CPA firm · Montérégie">Cabinet CPA · Montérégie</p>
     <h1 class="hero-title">
       <span data-lang data-fr="Plus qu'un comptable : un <em>partenaire d'affaires.</em>" data-en="More than an accountant: a <em>business partner.</em>">Plus qu'un comptable : un <em>partenaire d'affaires.</em></span>
     </h1>
@@ -2834,6 +2853,39 @@ document.addEventListener('click', () => requestAnimationFrame(syncPressed));
 syncPressed();
 
 setLang('fr');
+</script>
+
+<dialog class="quote-modal" id="quote-modal" aria-label="Soumission gratuite">
+  <button type="button" class="qm-close" id="qm-close" aria-label="Fermer">×</button>
+  <div class="qm-body" id="qm-body"></div>
+</dialog>
+
+<script>
+// Free-quote popup on arrival: the questionnaire moves into a dialog, closes with X / Esc / outside click, and goes back to its section.
+(function () {
+  var SHOW_ON_MOBILE = true;          // set to false to keep the popup for desktop screens only
+  var sec = document.getElementById('demarrer'), dlg = document.getElementById('quote-modal');
+  if (!sec || !dlg || typeof dlg.showModal !== 'function') return;
+  var head = sec.querySelector('.quote-head'), wrap = sec.querySelector('.quote-wrap'), body = document.getElementById('qm-body');
+  var ph = document.createComment('quote-home'); sec.insertBefore(ph, head);
+  function open() {
+    body.appendChild(head); body.appendChild(wrap); body.scrollTop = 0;
+    document.documentElement.style.overflow = 'hidden';
+    dlg.showModal();
+  }
+  function restore() {
+    if (head.parentNode !== sec) { ph.parentNode.insertBefore(head, ph.nextSibling); ph.parentNode.insertBefore(wrap, head.nextSibling); }
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('wgQuoteSeen', '1'); } catch (e) {}
+  }
+  dlg.addEventListener('close', restore);
+  document.getElementById('qm-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  var q = new URLSearchParams(location.search);
+  var seen = false; try { seen = sessionStorage.getItem('wgQuoteSeen') === '1'; } catch (e) {}
+  var skip = q.get('merci') || (location.hash && location.hash !== '#demarrer') || seen || (!SHOW_ON_MOBILE && innerWidth < 900);
+  if (!skip) setTimeout(open, 1200);
+})();
 </script>
 </body>
 </html>
