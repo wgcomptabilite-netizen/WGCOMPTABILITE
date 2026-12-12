@@ -2863,6 +2863,7 @@ setLang('fr');
 <script>
 // Free-quote popup on arrival: the questionnaire moves into a dialog, closes with X / Esc / outside click, and goes back to its section.
 (function () {
+  var AUTO_OPEN = false;              // popup désactivé : remettre à true pour la réactiver à l'arrivée des visiteurs
   var SHOW_ON_MOBILE = true;          // set to false to keep the popup for desktop screens only
   var sec = document.getElementById('demarrer'), dlg = document.getElementById('quote-modal');
   if (!sec || !dlg || typeof dlg.showModal !== 'function') return;
@@ -2884,7 +2885,7 @@ setLang('fr');
   var q = new URLSearchParams(location.search);
   var seen = false; try { seen = sessionStorage.getItem('wgQuoteSeen') === '1'; } catch (e) {}
   var skip = q.get('merci') || (location.hash && location.hash !== '#demarrer') || seen || (!SHOW_ON_MOBILE && innerWidth < 900);
-  if (!skip) setTimeout(open, 1200);
+  if (AUTO_OPEN && !skip) setTimeout(open, 1200);
 })();
 </script>
 </body>
